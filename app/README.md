@@ -58,6 +58,20 @@ Esta ruta la dejo documentada, pero la que verifique de punta a punta es la Opci
 Abre una terminal nueva: al instalar Node se agrega `C:\Program Files\nodejs` al PATH del
 sistema, y las terminales que estaban abiertas antes de la instalacion no lo tienen.
 
+### Si PowerShell dice "no se puede cargar npm.ps1"
+
+Es la politica de ejecucion de scripts de PowerShell, no el proyecto. Cualquiera de estas dos
+salidas sirve:
+
+- Usar `npm.cmd` en lugar de `npm`: `npm.cmd start`, `npm.cmd run reproducir`.
+- Habilitar scripts locales para tu usuario, sin permisos de administrador:
+
+  ```powershell
+  Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+  ```
+
+  Para volverlo a como estaba: `Set-ExecutionPolicy -Scope CurrentUser Restricted`.
+
 ### Reproducir el historico
 
 Con el servicio arriba, en otra terminal:
