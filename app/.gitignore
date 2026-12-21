@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.local-pg/
+.local-pg-pw.txt
+pgdata/
+*.log
+probe.mjs

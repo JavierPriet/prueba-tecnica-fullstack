@@ -1,0 +1,30 @@
+{
+  "name": "amparo-cartera",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servicio de cartera de Amparo: recibe eventos de PagoNorte y calcula el estado de cada cliente.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "migrar": "node dist/src/scripts/migrar.js",
+    "sembrar": "node dist/src/scripts/sembrar.js",
+    "reproducir": "node dist/src/scripts/reproducir.js",
+    "verificar": "node dist/src/scripts/verificar.js",
+    "start": "node dist/src/servidor.js",
+    "todo": "npm run build && npm run migrar && npm run sembrar",
+    "test": "node --test dist/test/"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.3.0",
+    "@types/pg": "^8.15.5",
+    "typescript": "^5.9.2"
+  }
+}

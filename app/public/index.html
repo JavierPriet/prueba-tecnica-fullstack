@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cartera Amparo</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="marca">
+        <h1>Cartera Amparo</h1>
+        <p>Estado de cada cliente a la fecha de corte</p>
+      </div>
+      <div class="controles">
+        <label for="corte">Fecha de corte</label>
+        <input type="date" id="corte" />
+        <button id="recargar" class="boton primario">Actualizar</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="indicadores" id="indicadores" aria-live="polite"></section>
+
+      <nav class="pestanas" id="pestanas">
+        <button data-vista="clientes" class="pestana activa">Clientes</button>
+        <button data-vista="recaudo" class="pestana">Recaudo por periodo</button>
+        <button data-vista="casos" class="pestana">Casos para revisar</button>
+        <button data-vista="eventos" class="pestana">Eventos recibidos</button>
+      </nav>
+
+      <section class="vista" id="vista-clientes">
+        <div class="filtros">
+          <label class="interruptor">
+            <input type="checkbox" id="solo-mora" />
+            <span>Solo en mora</span>
+          </label>
+          <select id="filtro-estado">
+            <option value="">Todos los estados</option>
+            <option value="Al día">Al día</option>
+            <option value="En mora">En mora</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+          <input type="search" id="buscar" placeholder="Buscar por nombre o documento" />
+          <span class="conteo" id="conteo-clientes"></span>
+        </div>
+        <div class="tarjeta">
+          <div class="tabla-envoltura">
+            <table id="tabla-clientes">
+              <thead>
+                <tr>
+                  <th>Documento</th>
+                  <th>Cliente</th>
+                  <th>Plan</th>
+                  <th class="derecha">Valor plan</th>
+                  <th>Periodos exigibles</th>
+                  <th>Estado</th>
+                  <th class="derecha">Periodos sin cubrir</th>
+                  <th class="derecha">Saldo por cobrar</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="vista oculto" id="vista-recaudo">
+        <div class="tarjeta">
+          <div class="tabla-envoltura">
+            <table id="tabla-recaudo">
+              <thead>
+                <tr>
+                  <th>Periodo</th>
+                  <th class="derecha">Cobrado</th>
+                  <th class="derecha">Devuelto</th>
+                  <th class="derecha">Recaudo neto</th>
+                  <th class="derecha">Clientes que pagaron</th>
+                  <th class="derecha">Periodos sin cubrir</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="vista oculto" id="vista-casos">
+        <p class="ayuda">
+          Situaciones que el servicio detecta en los datos y que conviene mirar antes de
+          hablar con un cliente. La severidad ordena la lista: <b>alta</b> puede implicar plata o
+          una cliente que no es quien creo; <b>media</b> conviene confirmarla; <b>baja</b> es
+          informativo.
+        </p>
+        <div id="lista-casos" class="lista-casos"></div>
+      </section>
+
+      <section class="vista oculta" id="vista-eventos">
+        <div class="tarjeta">
+          <div class="tabla-envoltura">
+            <table id="tabla-eventos">
+              <thead>
+                <tr>
+                  <th>Evento</th>
+                  <th>Tipo</th>
+                  <th>API</th>
+                  <th>Creado en</th>
+                  <th>Resultado</th>
+                  <th class="derecha">Entregas</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="panel-oscuro oculto" id="panel-oscuro"></div>
+    <aside class="panel oculto" id="panel-cliente" aria-label="Detalle del cliente"></aside>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
