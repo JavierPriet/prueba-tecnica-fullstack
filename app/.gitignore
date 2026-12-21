@@ -6,3 +6,4 @@ dist/
 pgdata/
 *.log
 probe.mjs
+estado.mjs

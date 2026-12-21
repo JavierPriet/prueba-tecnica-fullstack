@@ -6,9 +6,43 @@ una lista de casos para revisar.
 
 ## Como ponerlo a andar
 
-### Opcion A: Docker (recomendada)
+Todos los comandos se corren desde esta carpeta (`app/`).
 
-Requiere Docker Desktop.
+### Opcion 1: Node y PostgreSQL (la ruta que use para desarrollar)
+
+Requiere Node 20 o superior y PostgreSQL 14 o superior, con el servicio de PostgreSQL
+corriendo.
+
+```bash
+npm install
+cp .env.example .env          # ajusta DATABASE_URL: usuario, contrasena y puerto
+npm run build
+npm run migrar                # crea la base "amparo" si falta y aplica el esquema
+npm run sembrar               # carga datos/clientes.csv
+npm start                     # el servicio queda en http://localhost:3000
+```
+
+`npm run migrar` es idempotente: si la base ya existe, solo aplica el esquema.
+
+En una maquina donde el usuario de `DATABASE_URL` todavia no existe, crealo una vez con un
+superusuario de PostgreSQL (`psql -U postgres -d postgres`):
+
+```sql
+CREATE ROLE amparo LOGIN PASSWORD 'amparo' CREATEDB;
+```
+
+y deja en `.env`:
+
+```
+DATABASE_URL=postgres://amparo:amparo@localhost:5432/amparo
+```
+
+El permiso `CREATEDB` solo hace falta para que `npm run migrar` pueda crear la base; con un
+superusuario no hace falta.
+
+### Opcion 2: Docker
+
+Requiere Docker Desktop. Desde esta carpeta:
 
 ```bash
 docker compose up --build
@@ -17,18 +51,12 @@ docker compose up --build
 Levanta PostgreSQL 17 y el servicio. El API queda en <http://localhost:3000> y la base en
 `localhost:5432` (usuario `postgres`, contrasena `postgres`, base `amparo`).
 
-### Opcion B: Node y un PostgreSQL propio
+Esta ruta la dejo documentada, pero la que verifique de punta a punta es la Opcion 1.
 
-Requiere Node 20 o superior y PostgreSQL 14 o superior.
+### Si estas en Windows y Node no esta en el PATH
 
-```bash
-npm install
-cp .env.example .env          # ajustar DATABASE_URL si hace falta
-npm run build
-npm run migrar                # crea el esquema (y la base si no existe)
-npm run sembrar               # carga datos/clientes.csv
-npm start                     # el servicio queda en http://localhost:3000
-```
+Abre una terminal nueva: al instalar Node se agrega `C:\Program Files\nodejs` al PATH del
+sistema, y las terminales que estaban abiertas antes de la instalacion no lo tienen.
 
 ### Reproducir el historico
 
