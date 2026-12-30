@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartera Amparo — Presentacion</title>
+<style>
+:root{--tinta:#12202b;--suave:#52636f;--papel:#f6f9fb;--linea:#d9e2e9;--acento:#1c6e8c;--acento2:#0e4457;--verde:#1c8a5d;--ambar:#a97706;--rojo:#b23a30;--claro:#e9f1f6}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:#e9eef2;overflow:hidden}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
+#deck{height:100vh;display:flex;flex-direction:column;background:var(--papel);max-width:1500px;margin:0 auto;box-shadow:0 0 60px rgba(0,0,0,.12)}
+.barra{height:4px;background:#dde6ec;flex:0 0 auto}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--acento),#3aa0c4);transition:width .25s ease}
+.slide{flex:1 1 0;min-height:0;display:none;flex-direction:column;padding:3.4vh 5vw 2vh;overflow:auto}
+.slide.activa{display:flex}
+.slide h2{font-size:clamp(24px,3.1vw,40px);line-height:1.12;margin:6px 0 4px;font-weight:650;letter-spacing:-.01em}
+.kicker{font-size:clamp(11px,1.05vw,14px);letter-spacing:.14em;text-transform:uppercase;color:var(--acento);font-weight:700}
+.sub{color:var(--suave);font-size:clamp(14px,1.35vw,19px);margin:0 0 1.4vh;max-width:78ch;line-height:1.5}
+.slide ul{margin:.4vh 0 0;padding-left:1.1em;font-size:clamp(14px,1.4vw,20px);line-height:1.55}
+.slide li{margin:.42em 0}
+.cuerpo{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:1.6vh}
+strong{color:var(--acento2)}
+.caja{background:#fff;border:1px solid var(--linea);border-left:5px solid var(--acento);border-radius:10px;padding:1.1vh 1.3vw;font-size:clamp(13px,1.32vw,19px);line-height:1.5;box-shadow:0 1px 2px rgba(18,32,43,.04)}
+.caja.gris{border-left-color:#94a3ad}.caja.verde{border-left-color:var(--verde)}.caja.ambar{border-left-color:var(--ambar)}.caja.rojo{border-left-color:var(--rojo)}
+.caja .titulo{display:block;font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);font-weight:700;margin-bottom:.35em}
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,1.32vw,19px);background:#fff;border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+th{background:var(--claro);text-align:left;padding:.7em .9em;font-size:.82em;letter-spacing:.05em;text-transform:uppercase;color:var(--acento2);font-weight:700}
+td{padding:.68em .9em;border-top:1px solid var(--linea);vertical-align:top;line-height:1.45}
+.grid{display:grid;gap:1.1vh}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.flujo{display:flex;align-items:stretch;gap:.6vw}
+.paso{flex:1;background:#fff;border:1px solid var(--linea);border-radius:10px;padding:1.1vh .9vw;position:relative}
+.paso .n{display:inline-flex;width:1.7em;height:1.7em;border-radius:50%;background:var(--acento);color:#fff;align-items:center;justify-content:center;font-size:.78em;font-weight:700;margin-bottom:.4em}
+.paso h3{font-size:clamp(13px,1.28vw,18px);margin:0 0 .3em;font-weight:650}
+.paso p{margin:0;font-size:clamp(12px,1.14vw,16px);color:var(--suave);line-height:1.45}
+.flecha{display:flex;align-items:center;color:var(--acento);font-size:1.5vw;opacity:.55}
+.etapa{background:#fff;border:1px solid var(--linea);border-radius:9px;padding:.7vh .7vw;text-align:center;font-size:clamp(11px,1.05vw,15px);line-height:1.35}
+.etapa .code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.86em;color:var(--acento2);font-weight:700;display:block}
+.etapa .desc{color:var(--suave);font-size:.9em;display:block;margin-top:.2em}
+.chip{display:inline-block;background:var(--claro);color:var(--acento2);border:1px solid #cfe0e9;border-radius:999px;padding:.28em .85em;font-size:clamp(11px,1.05vw,15px);font-weight:600;margin:.2em .25em 0 0}
+.num{display:flex;gap:1vw;flex-wrap:wrap}
+.num .bloque{flex:1;min-width:150px;background:#fff;border:1px solid var(--linea);border-radius:10px;padding:1.1vh 1vw;text-align:center}
+.num .valor{font-size:clamp(26px,3.4vw,46px);font-weight:700;color:var(--acento);line-height:1}
+.num .etiq{color:var(--suave);font-size:clamp(11px,1.05vw,15px);margin-top:.35em}
+.portada{justify-content:center;min-height:0}
+.portada h1{font-size:clamp(38px,6vw,80px);margin:0;letter-spacing:-.025em;line-height:1.05}
+.portada .lema{font-size:clamp(17px,2vw,28px);color:var(--suave);margin:.5em 0 1em}
+.portada .pie{margin-top:2.5vh;padding-top:1.6vh;border-top:1px solid var(--linea);color:var(--suave);font-size:clamp(12px,1.2vw,17px);display:flex;gap:2vw;flex-wrap:wrap}
+.timelines{display:flex;flex-direction:column;gap:1.4vh}
+.tl{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:1.1vh 1.2vw}
+.tl .momento{font-family:Consolas,Menlo,monospace;font-size:clamp(12px,1.15vw,16px);color:var(--suave)}
+.tl .texto{font-size:clamp(14px,1.4vw,20px);margin-top:.3em}
+.pie{position:relative;flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:.9vh 5vw .6vh;color:#8b9aa5;font-size:clamp(10px,.95vw,13px);border-top:1px solid var(--linea);margin-top:1vh}
+.nav{display:flex;gap:.5vw}
+.nav button{background:#fff;border:1px solid var(--linea);border-radius:7px;padding:.45em .95em;font-size:1em;cursor:pointer;color:var(--acento2);font-weight:600;font-family:inherit}
+.nav button:hover{background:var(--claro)}
+.marca{letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--acento)}
+@media print{html,body{height:auto;background:#fff}.slide{display:flex!important;page-break-after:always;height:auto;min-height:96vh}.barra,.pie{display:none}}
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="barra"><span id="progreso"></span></div>
+
+<section class="slide activa portada">
+  <div class="marca">Prueba tecnica full-stack</div>
+  <h1>Cartera Amparo</h1>
+  <p class="lema">El estado de cada cliente a una fecha de corte: al dia, en mora o cancelado, con el por que.</p>
+  <div>
+    <span class="chip">TypeScript</span><span class="chip">PostgreSQL</span><span class="chip">Sin ORM</span><span class="chip">Sin build en el front</span>
+  </div>
+  <div class="pie">
+    <span>PagoNorte &rarr; eventos &rarr; cartera &rarr; pantalla</span>
+    <span>Fecha de corte de la sustentacion: 18 de noviembre de 2026</span>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">El problema</div>
+  <h2>Hoy el control de cartera esta en una hoja de calculo</h2>
+  <div class="cuerpo">
+    <ul>
+      <li>La hoja se actualiza a mano y se desactualiza el mismo dia.</li>
+      <li>No hay forma de responder <strong>quien estaba en mora el 30 de octubre</strong>.</li>
+      <li>Un cobro devuelto o un cobro doble se descubre cuando el cliente reclama.</li>
+    </ul>
+    <div class="caja verde">
+      <span class="titulo">Lo que entregue</span>
+      Un servicio que recibe los eventos de PagoNorte, sabe en que estado esta cada cliente a
+      cualquier fecha de corte, y explica <strong>por que</strong>: que periodo debe, que paso con sus cobros.
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">La solucion</div>
+  <h2>Cuatro pasos, en 30 segundos</h2>
+  <div class="cuerpo">
+    <div class="flujo">
+      <div class="paso"><span class="n">1</span><h3>Recibo</h3><p>Los eventos de la pasarela, uno por peticion, y los guardo.</p></div>
+      <div class="flecha">&rarr;</div>
+      <div class="paso"><span class="n">2</span><h3>Guardo hechos</h3><p>Eventos, pagos, devoluciones, cancelaciones, cobros fallidos. No estados.</p></div>
+      <div class="flecha">&rarr;</div>
+      <div class="paso"><span class="n">3</span><h3>Calculo</h3><p>El estado a la fecha de corte que me pidan, con una consulta.</p></div>
+      <div class="flecha">&rarr;</div>
+      <div class="paso"><span class="n">4</span><h3>Muestro</h3><p>Clientes, por que esta en mora, recaudo por periodo y casos para revisar.</p></div>
+    </div>
+    <div class="caja">
+      <span class="titulo">La idea central</span>
+      Como guardo hechos y no estados, preguntar por otra fecha <strong>no reprocesa nada</strong> y
+      nunca queda desactualizado. Es una consulta con un parametro, no un proceso.
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Decisiones de negocio</div>
+  <h2>Cuatro decisiones cambian el resultado</h2>
+  <div class="cuerpo">
+    <table>
+      <thead><tr><th style="width:28%">Situacion</th><th style="width:38%">Decision</th><th>Por que</th></tr></thead>
+      <tbody>
+        <tr><td>Periodo de la API 2024-06</td><td>Se deriva de <code>paid_at</code> en <strong>hora de Bogota</strong>, no de UTC</td><td>Es lo que dice la documentacion de la pasarela</td></tr>
+        <tr><td>Pago devuelto <strong>completo</strong></td><td>El periodo deja de estar cubierto (una devolucion parcial no)</td><td>El enunciado solo menciona la devolucion completa</td></tr>
+        <tr><td>Pago por menos del valor del plan</td><td>El periodo <strong>queda cubierto</strong>; el faltante se reporta como caso</td><td>La regla escrita es "tiene un pago aprobado"</td></tr>
+        <tr><td>Suscripcion cancelada</td><td>Los periodos exigibles desde la fecha de cancelacion ya no se cobran</td><td>El 1 de octubre a Irene ya no le tocaba pagar</td></tr>
+      </tbody>
+    </table>
+    <div class="caja ambar">
+      <span class="titulo">El caso que lo cambia todo</span>
+      Gloria Nieto pago el <code>2026-11-01T02:40Z</code>, que en Bogota es el <strong>31 de octubre</strong>.
+      Con UTC se concluiria que esta en mora; con hora de Bogota, pago octubre. La misma decision
+      separa <strong>3 clientes en mora</strong> de <strong>4</strong>.
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Un caso concreto</div>
+  <h2>Gloria Nieto: la misma fecha, dos respuestas</h2>
+  <div class="cuerpo">
+    <div class="timelines">
+      <div class="tl">
+        <div class="momento">2026-11-01T02:40Z &nbsp;->&nbsp; 31 de octubre, 9:40 p. m. en Bogota</div>
+        <div class="texto">Cubre el periodo <strong>octubre</strong>. El 1 de noviembre todavia no le tocaba pagar.</div>
+        <div class="texto" style="color:var(--verde);font-weight:650">Al dia.</div>
+      </div>
+      <div class="tl" style="border-left:4px solid var(--rojo)">
+        <div class="momento">2026-11-01T02:40Z &nbsp;->&nbsp; 1 de noviembre en UTC</div>
+        <div class="texto">Se le atribuiria a <strong>noviembre</strong>, que ya estaba exigible.</div>
+        <div class="texto" style="color:var(--rojo);font-weight:650">En mora. Falsa alarma de cartera.</div>
+      </div>
+    </div>
+    <div class="caja">
+      <span class="titulo">Donde vive la decision</span>
+      La zona horaria se decide en <strong>un solo lugar</strong> (<code>config.ts</code>). En la base se
+      guarda el instante UTC y tambien la fecha local, porque lo que se compara con el dia de cobro
+      es la fecha local. A un corte del 30 de octubre, Gloria aparece en mora: pago el 31.
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Como esta construido</div>
+  <h2>TypeScript + Express + PostgreSQL, sin ORM</h2>
+  <div class="cuerpo">
+    <div class="flujo">
+      <div class="paso"><span class="n">1</span><h3>Validar</h3><p>Que el sobre sea un evento de PagoNorte. Si no, 400.</p></div>
+      <div class="flecha">&rarr;</div>
+      <div class="paso"><span class="n">2</span><h3>Normalizar</h3><p>Montos a centavos, documento sin formato, fecha local de Bogota.</p></div>
+      <div class="flecha">&rarr;</div>
+      <div class="paso"><span class="n">3</span><h3>Transaccion</h3><p>Guardar el evento y aplicar el hecho en la misma transaccion.</p></div>
+      <div class="flecha">&rarr;</div>
+      <div class="paso"><span class="n">4</span><h3>Responder</h3><p>202 aplicado, 200 duplicado, 400 invalido. Mediana de 4 ms.</p></div>
+    </div>
+    <div class="grid g3">
+      <div class="caja gris"><span class="titulo">Capas</span><code>pasarela/</code> normaliza y aplica &middot; <code>cartera/</code> consulta y casos &middot; <code>rutas.ts</code> HTTP &middot; <code>public/</code> pantalla</div>
+      <div class="caja gris"><span class="titulo">Datos</span>8 tablas: clientes, eventos, recepciones, pagos, devoluciones, cobros_fallidos, cancelaciones, eventos_otros.</div>
+      <div class="caja gris"><span class="titulo">Por que sin ORM</span>El calculo de cartera es donde esta la logica del negocio. Con SQL lo puedo mostrar y defender en la sustentacion.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">El calculo</div>
+  <h2>Un CTE de siete etapas</h2>
+  <div class="cuerpo">
+    <div class="grid g4">
+      <div class="etapa"><span class="code">params</span><span class="desc">La fecha de corte</span></div>
+      <div class="etapa"><span class="code">periodos</span><span class="desc">Que periodos existen y cuando se exigen</span></div>
+      <div class="etapa"><span class="code">periodos_exigibles</span><span class="desc">Cuales hay que cobrar a esa fecha</span></div>
+      <div class="etapa"><span class="code">pagos_con_cliente</span><span class="desc">A quien pertenece cada pago</span></div>
+      <div class="etapa"><span class="code">pagos_movimiento</span><span class="desc">Cuanto se cobro de verdad</span></div>
+      <div class="etapa"><span class="code">periodo_resumen</span><span class="desc">La cobertura de cada periodo</span></div>
+      <div class="etapa"><span class="code">cliente_periodo</span><span class="desc">Periodos cubiertos y sin cubrir</span></div>
+      <div class="etapa"><span class="code">cliente_resumen</span><span class="desc">El estado final</span></div>
+    </div>
+    <div class="caja">
+      <span class="titulo">La regla del final</span>
+      Sin periodos sin cubrir = <strong>al dia</strong>. Con al menos uno = <strong>en mora</strong>.
+      Si la suscripcion esta cancelada = <strong>cancelado</strong>. Todo en una consulta; la fecha de
+      corte es un parametro.
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Idempotencia</div>
+  <h2>Reintento y reemision son dos cosas distintas</h2>
+  <div class="cuerpo">
+    <table>
+      <thead><tr><th style="width:16%">Caso</th><th style="width:28%">Que es</th><th style="width:22%">Como lo detecto</th><th>Donde lo detengo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Reintento</strong></td><td>El mismo evento otra vez</td><td>Mismo <code>id</code> de evento</td><td><code>ON CONFLICT (id) DO NOTHING</code> sobre <code>eventos</code></td></tr>
+        <tr><td><strong>Reemision</strong></td><td>El mismo pago con id nuevo</td><td>Mismo <code>payment_id</code></td><td><code>ON CONFLICT (payment_id) DO NOTHING</code> sobre <code>pagos</code></td></tr>
+      </tbody>
+    </table>
+    <div class="grid g2">
+      <div class="caja rojo"><span class="titulo">Sin el segundo nivel</span>El recaudo de Carla Mendoza se contaria dos veces y el saldo por cobrar seria incorrecto.</div>
+      <div class="caja verde"><span class="titulo">Y queda visible</span>Una bitacora aparte (<code>recepciones</code>) registra cada entrega: el reintento se ve, en vez de desaparecer.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Casos para revisar</div>
+  <h2>19 reglas deterministas, no heuristicas</h2>
+  <div class="cuerpo">
+    <div class="num">
+      <div class="bloque"><div class="valor">22</div><div class="etiq">casos a la fecha de corte</div></div>
+      <div class="bloque"><div class="valor" style="color:var(--rojo)">6</div><div class="etiq">severidad alta</div></div>
+      <div class="bloque"><div class="valor" style="color:var(--ambar)">10</div><div class="etiq">severidad media</div></div>
+      <div class="bloque"><div class="valor" style="color:var(--verde)">6</div><div class="etiq">severidad baja</div></div>
+    </div>
+    <table>
+      <thead><tr><th style="width:30%">Caso</th><th style="width:18%">Severidad</th><th>Que paso</th></tr></thead>
+      <tbody>
+        <tr><td><code>pago_posterior_a_cancelacion</code></td><td>Alta</td><td>A Irene le llego un cobro de un periodo que ya no estaba vigente.</td></tr>
+        <tr><td><code>doble_cobro_periodo</code></td><td>Alta</td><td>A Jorge le llego dos cobros distintos del mismo periodo.</td></tr>
+        <tr><td><code>cliente_sin_cobros</code></td><td>Alta</td><td>Luis no tiene ningun cobro ni intento de cobro en todo el flujo.</td></tr>
+        <tr><td><code>disputa_abierta</code></td><td>Alta</td><td>Marta tiene una disputa abierta por un cobro.</td></tr>
+      </tbody>
+    </table>
+    <div class="caja gris">Cada caso dice <strong>que paso</strong>, con que evidencia y en que severidad. Alta puede implicar plata o una identidad equivocada; media conviene confirmarla; baja es informativo.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Verificacion</div>
+  <h2>Como compruebo que los numeros son correctos</h2>
+  <div class="cuerpo">
+    <ul>
+      <li><strong>Vara de medir a mano.</strong> Antes de escribir el codigo calcule el estado de los 15 clientes leyendo el enunciado y los datos. Queda escrito en <code>app/src/esperado.ts</code>.</li>
+      <li><strong><code>npm run verificar</code>.</strong> Imprime la cartera completa y sale con error si un solo numero difiere.</li>
+      <li><strong><code>npm test</code>.</strong> 16 pruebas: 12 unitarias de la normalizacion y 4 de integracion contra la base real.</li>
+      <li><strong>Reproduccion real.</strong> Los 65 eventos de <code>datos/eventos.json</code>, uno por uno y en orden, por HTTP contra el endpoint de verdad: 65 respuestas 2xx.</li>
+      <li><strong>Revision de la pantalla</strong> contra la salida de la API, en el navegador.</li>
+    </ul>
+    <div class="caja ambar">
+      <span class="titulo">Y la verificacion me encontro un error a mi</span>
+      Mi primer <code>npm run verificar</code> fallo: esperaba 3 clientes en mora y son <strong>4</strong>
+      (habia dejado fuera a Elena Vargas, que esta en mora por la devolucion de septiembre). El
+      codigo estaba bien; la vara de medir mal. Ese es el argumento de comparar contra un
+      calculo independiente y no contra lo que el servicio devuelve.
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Alcance</div>
+  <h2>Que deje por fuera, y que haria primero</h2>
+  <div class="cuerpo">
+    <div class="grid g2">
+      <div class="caja gris"><span class="titulo">Fuera, y escrito</span>1. Autenticacion del endpoint y de la pantalla.<br>2. Cola de trabajos con reintento interno.<br>3. Reconciliacion con la pasarela.<br>4. Alertas y recordatorios.<br>5. Monedas: se asume COP.</div>
+      <div class="caja"><span class="titulo">Antes de produccion, en este orden</span>1. Autenticacion.<br>2. Cola con reintentos.<br>3. Respaldo de la base.<br>4. Alertas ante eventos incompletos.<br>5. Pruebas de carga del endpoint.</div>
+    </div>
+    <div class="caja verde">
+      <span class="titulo">Medido</span>
+      Latencia real del endpoint: mediana <strong>4 ms</strong>, maximo <strong>64 ms</strong>.
+      La pasarela exige 2xx en menos de 5 segundos.
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Parte adicional: la revision</div>
+  <h2>El PR de recordatorios: "no se puede unir todavia"</h2>
+  <div class="cuerpo">
+    <div class="grid g2">
+      <div class="caja rojo"><span class="titulo">Cinco bloqueantes</span>1. Token de WhatsApp de produccion escrito en el codigo.<br>2. Inyeccion SQL en el filtro por plan.<br>3. Una prueba que no prueba nada.<br>4. Dedupe no garantizado por la base de datos.<br>5. Un catch que se traga el error y responde 200.</div>
+      <div class="caja ambar"><span class="titulo">Y lo que no pude confirmar</span>La unidad de <code>valor_plan</code> (pesos o centavos). Que hace exactamente <code>clientesEnMora</code> y si trabaja en UTC. Si el token es de produccion o de pruebas. Si el endpoint queda detras de un proxy con autenticacion. Si hay mas de un consumidor. Que hace el cliente HTTP ante un 429.</div>
+    </div>
+    <div class="caja gris">
+      <span class="titulo">El problema mas caro no es un bug</span>
+      La descripcion del PR promete "no escribirle dos veces el mismo dia" y <strong>ni la base ni el
+      codigo lo garantizan</strong>: es un SELECT seguido de un INSERT, sin restriccion de unicidad.
+    </div>
+  </div>
+</section>
+
+<section class="slide portada">
+  <div class="marca">Cierre</div>
+  <h1>Gracias</h1>
+  <p class="lema">Cartera Amparo: eventos que se guardan, hechos que se derivan, y una pantalla que dice por que.</p>
+  <div>
+    <span class="chip">15 clientes</span><span class="chip">10 al dia</span><span class="chip">4 en mora</span><span class="chip">1 cancelado</span><span class="chip">Saldo $259.400</span><span class="chip">Recaudo neto $2.704.900</span>
+  </div>
+  <div class="pie">
+    <span>Codigo, DECISIONES.md, ARQUITECTURA.md y REVISION.md en el repositorio</span>
+    <span>Espacio para preguntas</span>
+  </div>
+</section>
+
+</div>
+<footer class="pie">
+  <span class="marca">Cartera Amparo</span>
+  <span class="nav"><button id="prev">&#8592; Anterior</button><button id="next">Siguiente &#8594;</button></span>
+  <span id="contador">1 / 12</span>
+</footer>
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var i = 0;
+  var prog = document.getElementById("progreso");
+  var cont = document.getElementById("contador");
+  function pinta(){
+    slides.forEach(function(s, n){ s.classList.toggle("activa", n === i); });
+    prog.style.width = ((i + 1) / slides.length * 100) + "%";
+    cont.textContent = (i + 1) + " / " + slides.length;
+    slides[i].scrollTop = 0;
+  }
+  function va(n){ if (n < 0) n = 0; if (n > slides.length - 1) n = slides.length - 1; i = n; pinta(); }
+  document.getElementById("prev").addEventListener("click", function(){ va(i - 1); });
+  document.getElementById("next").addEventListener("click", function(){ va(i + 1); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); va(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); va(i - 1); }
+    else if (e.key === "Home") { e.preventDefault(); va(0); }
+    else if (e.key === "End") { e.preventDefault(); va(slides.length - 1); }
+    else if (e.key === "f" || e.key === "F") {
+      if (!document.fullscreenElement) { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+      else if (document.exitFullscreen) { document.exitFullscreen(); }
+    }
+  });
+  document.addEventListener("click", function(e){
+    if (e.target && e.target.tagName === "BUTTON") return;
+    var x = e.clientX || 0;
+    var w = window.innerWidth;
+    if (x > w * 0.72) va(i + 1); else if (x < w * 0.28) va(i - 1);
+  });
+  pinta();
+})();
+</script>
+</body>
+</html>

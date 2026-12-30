@@ -69,9 +69,10 @@ responder en menos de 5 segundos).
    escrito en `app/src/esperado.ts` y sirve de vara de medir.
 2. **Pruebas automáticas.** `npm test` corre 12 pruebas unitarias (normalización de documentos,
    montos en las dos versiones de la API, el periodo derivado en hora de Bogotá, el sobre del
-   evento, la lectura del CSV) y 3 pruebas de integración contra la base real, que comparan el
-   estado, los periodos sin cubrir y el recaudo de cada cliente contra lo esperado, y que
-   verifican que se detecten los 13 casos que se disparan con estos datos. **15 de 15 pasan.**
+   evento, la lectura del CSV) y 4 pruebas de integración contra la base real, que comparan el
+   estado, los periodos sin cubrir y el recaudo de cada cliente contra lo esperado, que
+   verifican que se detecten los 13 tipos de caso que se disparan con estos datos, y que
+   comprueban el estado en una fecha de corte anterior. **16 de 16 pasan.**
 3. **Verificación de punta a punta.** `npm run verificar` imprime la cartera completa a la fecha
    de corte y sale con código de error si un solo número difiere de lo esperado.
 4. **Reproducción del histórico.** Se reprodujeron los 65 eventos uno por uno, en el orden del
